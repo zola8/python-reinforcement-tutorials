@@ -104,7 +104,6 @@ class GridMap:
 
         for r, row_str in enumerate(rows):
             for c, char in enumerate(row_str):
-                # FIXED: Use (r, c) for (row, col) instead of (x, y)
                 pos = Position(r, c)
                 if char == "S":
                     grid_map.set_start(pos)

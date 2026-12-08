@@ -9,6 +9,7 @@ def main():
     grid.set_start(Position(1, 1))
 
     grid.add_end(Position(8, 8))
+    grid.add_end(Position(0, 9))
 
     for r in range(3, 8):
         grid.set_cell(Position(r, 5), CellType.OBSTACLE)
