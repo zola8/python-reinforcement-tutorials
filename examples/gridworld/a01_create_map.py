@@ -17,7 +17,6 @@ def main():
     grid.add_end(Position(1, 8))
 
     # 4. Add Obstacles (Blocks)
-
     # A. Create a border around the map
     for r in range(10):
         for c in range(10):
