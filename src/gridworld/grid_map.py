@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import numpy as np
 
 from .cell_type import CellType
@@ -138,6 +140,23 @@ class GridMap:
             f"{type(self).__name__}(rows={self.rows}, "
             f"cols={self.cols}, start={self._start}, ends={self.ends})"
         )
+
+    @classmethod
+    def from_file(cls, file_path: str | Path) -> "GridMap":
+        """Load a grid map from a text file containing ASCII art."""
+        path = Path(file_path)
+        if not path.exists():
+            raise FileNotFoundError(f"File not found: {path}")
+
+        with path.open("r", encoding="utf-8") as f:
+            art = f.read()
+        return cls.from_string(art)
+
+    def save_to_file(self, file_path: str | Path) -> None:
+        """Save the grid map to a text file as ASCII art."""
+        path = Path(file_path)
+        with path.open("w", encoding="utf-8") as f:
+            f.write(self.render())
 
     # --- Internal validation helpers ---
     def _cell_char(self, pos: Position) -> str:

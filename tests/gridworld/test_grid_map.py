@@ -179,3 +179,38 @@ class TestStringParsing:
         grid = GridMap.from_string(art)
         rendered = grid.render()
         assert rendered == art
+
+
+# ==========================================
+# File I/O Tests
+# ==========================================
+class TestFileIO:
+    def test_save_and_load_roundtrip(self, tmp_path):
+        """Test saving a map to a file and loading it back perfectly."""
+        file_path = tmp_path / "test_map.txt"
+
+        art = """
+#S#
+#E#
+""".strip()
+        grid = GridMap.from_string(art)
+
+        # Save to file
+        grid.save_to_file(file_path)
+        assert file_path.exists()
+
+        # Load from file
+        loaded_grid = GridMap.from_file(file_path)
+
+        # Verify everything matches
+        assert loaded_grid.rows == grid.rows
+        assert loaded_grid.cols == grid.cols
+        assert loaded_grid.start == grid.start
+        assert loaded_grid.ends == grid.ends
+        assert np.array_equal(loaded_grid.data, grid.data)
+
+    def test_load_nonexistent_file(self, tmp_path):
+        """Test that loading a missing file raises FileNotFoundError."""
+        file_path = tmp_path / "nonexistent.txt"
+        with pytest.raises(FileNotFoundError, match="File not found"):
+            GridMap.from_file(file_path)
