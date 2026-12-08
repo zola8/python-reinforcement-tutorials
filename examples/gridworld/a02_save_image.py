@@ -2,8 +2,9 @@ from pathlib import Path
 
 from gridworld.cell_type import CellType
 from gridworld.cell_type import Position
-from gridworld.gm_image_renderer import GridMapImageRenderer
 from gridworld.grid_map import GridMap
+from gridworld.image_renderer import GridMapRenderer
+from gridworld.layers.movement_arrows_layer import MovementArrowsLayer
 
 
 def main():
@@ -19,16 +20,13 @@ def main():
     for r in range(3, 7):
         grid.set_cell(Position(r, 4), CellType.OBSTACLE)
 
-    renderer = GridMapImageRenderer(cell_size=40)
-    image_path = Path("examples/custom_map.png")
-    renderer.save(grid, image_path)
-    print(f"Saved image map to {image_path.absolute()}")
+    renderer = GridMapRenderer(cell_size=40)
+    renderer.save(grid, Path("map_basic.png"))
+    print("Saved map_basic.png")
 
-    dark_mode_renderer = GridMapImageRenderer(
-        cell_size=50,
-        colors={"background": (50, 50, 50), "obstacle": (255, 255, 255)}
-    )
-    dark_mode_renderer.save(grid, "custom_map_dark.png")
+    renderer.add_layer(MovementArrowsLayer())
+    renderer.save(grid, Path("generated/map_with_arrows.png"))
+    print("Saved map_with_arrows.png")
 
 
 if __name__ == "__main__":
