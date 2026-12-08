@@ -32,15 +32,6 @@ class GridMap:
     def cols(self) -> int:
         return self._grid.shape[1]
 
-    # Aliases for backward compatibility if needed
-    @property
-    def height(self) -> int:
-        return self.rows
-
-    @property
-    def width(self) -> int:
-        return self.cols
-
     @property
     def start(self) -> Position | None:
         return self._start

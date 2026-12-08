@@ -1,4 +1,3 @@
-# main.py
 from pathlib import Path
 
 from gridworld.cell_type import CellType

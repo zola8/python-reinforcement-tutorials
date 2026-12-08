@@ -8,7 +8,6 @@ class Position(NamedTuple):
 
 
 class CellType(Enum):
-    # Define values as native integers so Enum's reverse-lookup works natively
     FREE = 0
     OBSTACLE = 1
 
